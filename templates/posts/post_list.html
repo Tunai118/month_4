@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>BLOG</h1>
+
+<p>Количество постов: {{ count }}</p>
+
+{% for post in posts %}
+
+<h2>{{ post.title }}</h2>
+
+<p>{{ post.content }}</p>
+
+<p>
+    {% for i in "12345" %}
+        {% if forloop.counter <= post.rate %}
+            ⭐
+        {% else %}
+            ☆
+        {% endif %}
+    {% endfor %}
+</p>
+
+<hr>
+
+{% empty %}
+
+<h3>Постов нет</h3>
+
+{% endfor %}
+
+{% endblock %}
